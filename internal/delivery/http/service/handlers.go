@@ -107,6 +107,8 @@ func (h WebserviceHandler) handleError(res http.ResponseWriter, err error) {
 		h.respondWithError(res, http.StatusNotFound, "not found")
 	case *domain.InputError:
 		h.respondWithError(res, http.StatusBadRequest, e.Error())
+	case *domain.ValidationError:
+		h.respondWithError(res, http.StatusBadRequest, e.Error())
 	default:
 		h.respondWithError(res, http.StatusInternalServerError, "An unexpected error occurred")
 	}
